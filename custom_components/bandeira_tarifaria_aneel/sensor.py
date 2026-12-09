@@ -14,7 +14,15 @@ from homeassistant.components.sensor import (
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import FLAG_COLORS, FLAG_OPTIONS
+from .api import final_price
+from .const import (
+    CONF_ICMS,
+    CONF_ICMS_MODE,
+    CONF_PIS_COFINS,
+    FLAG_COLORS,
+    FLAG_OPTIONS,
+    ICMS_MODE_INFORM,
+)
 from .coordinator import FlagConfigEntry, FlagData
 from .entity import FlagEntity
 
@@ -65,6 +73,72 @@ SENSORS: tuple[FlagSensorDescription, ...] = (
 )
 
 
+def _taxes(entry: FlagConfigEntry) -> tuple[float, float]:
+    """(ICMS %, PIS/COFINS %) informed by the user."""
+    opts = entry.options
+    icms = float(opts.get(CONF_ICMS, 0)) if opts.get(CONF_ICMS_MODE) == ICMS_MODE_INFORM else 0.0
+    return icms, float(opts.get(CONF_PIS_COFINS, 0))
+
+
+def _with_flag(d: FlagData) -> float | None:
+    if d.tariff is None:
+        return None
+    return round(d.tariff.base_kwh + d.current.surcharge_kwh, 5)
+
+
+def _tariff_attrs(d: FlagData) -> dict[str, Any]:
+    return d.tariff.as_dict() if d.tariff else {}
+
+
+def tariff_sensors(entry: FlagConfigEntry) -> tuple[FlagSensorDescription, ...]:
+    """Tariff sensors (only when a distributor is configured)."""
+    icms, pis_cofins = _taxes(entry)
+    icms_mode = entry.options.get(CONF_ICMS_MODE)
+
+    def final(d: FlagData) -> float | None:
+        value = _with_flag(d)
+        return None if value is None else final_price(value, icms, pis_cofins)
+
+    def final_attrs(d: FlagData) -> dict[str, Any]:
+        return {
+            **_tariff_attrs(d),
+            "bandeira": d.current.key,
+            "adicional_kwh": d.current.surcharge_kwh,
+            "tarifa_com_bandeira_kwh": _with_flag(d),
+            "icms": icms,
+            "icms_modo": icms_mode,
+            "pis_cofins": pis_cofins,
+            "formula": "(TE + TUSD + adicional) ÷ (1 − ICMS − PIS/COFINS)",
+        }
+
+    common = {
+        "native_unit_of_measurement": "BRL/kWh",
+        "suggested_display_precision": 5,
+    }
+    return (
+        FlagSensorDescription(
+            key="tarifa_base",
+            translation_key="tarifa_base",
+            value_fn=lambda d: d.tariff.base_kwh if d.tariff else None,
+            attrs_fn=_tariff_attrs,
+            **common,
+        ),
+        FlagSensorDescription(
+            key="tarifa_com_bandeira",
+            translation_key="tarifa_com_bandeira",
+            value_fn=_with_flag,
+            **common,
+        ),
+        FlagSensorDescription(
+            key="tarifa_final",
+            translation_key="tarifa_final",
+            value_fn=final,
+            attrs_fn=final_attrs,
+            **common,
+        ),
+    )
+
+
 async def async_setup_entry(
     hass: HomeAssistant,
     entry: FlagConfigEntry,
@@ -72,7 +146,10 @@ async def async_setup_entry(
 ) -> None:
     """Add sensors."""
     coordinator = entry.runtime_data
-    async_add_entities(FlagSensor(coordinator, desc) for desc in SENSORS)
+    descriptions = list(SENSORS)
+    if coordinator.distributor is not None:
+        descriptions += tariff_sensors(entry)
+    async_add_entities(FlagSensor(coordinator, desc) for desc in descriptions)
 
 
 class FlagSensor(FlagEntity, SensorEntity):
@@ -83,6 +160,15 @@ class FlagSensor(FlagEntity, SensorEntity):
     def __init__(self, coordinator, description: FlagSensorDescription) -> None:
         super().__init__(coordinator, description.key)
         self.entity_description = description
+
+    @property
+    def available(self) -> bool:
+        """Tariff sensors also need a tariff to have been fetched."""
+        if not super().available:
+            return False
+        if not self.entity_description.key.startswith("tarifa"):
+            return True
+        return self.entity_description.value_fn(self.coordinator.data) is not None
 
     @property
     def native_value(self) -> Any:

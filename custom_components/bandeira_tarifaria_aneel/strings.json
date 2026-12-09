@@ -3,17 +3,43 @@
     "step": {
       "user": {
         "title": "Bandeira Tarifária ANEEL",
-        "description": "Reads the current Brazilian electricity tariff flag from ANEEL open data. Unofficial integration, not affiliated with ANEEL.",
+        "description": "Reads the current Brazilian tariff flag and, optionally, your distributor's tariff from ANEEL open data. Unofficial integration, not affiliated with ANEEL.",
         "data": {
-          "intervalo_horas": "Query interval"
+          "intervalo_horas": "Query interval",
+          "distribuidora": "Distributor"
         },
         "data_description": {
-          "intervalo_horas": "How often to query ANEEL, in hours (1 to 24). The flag changes once a month, so 12 h is enough."
+          "intervalo_horas": "How often to query ANEEL, in hours (1 to 24). The flag changes once a month, so 12 h is enough.",
+          "distribuidora": "Choose your distributor to calculate the tariff (residential TE + TUSD). Choose \"Nenhuma\" for the flag only."
+        }
+      },
+      "impostos": {
+        "title": "Taxes",
+        "description": "ANEEL does not publish the taxes on the bill. Enter the rates shown on your electricity bill; you can change them later in Configure.",
+        "data": {
+          "icms_modo": "ICMS",
+          "pis_cofins": "PIS/COFINS"
+        },
+        "data_description": {
+          "icms_modo": "Enter the ICMS rate from your bill, or choose \"No ICMS\" if it is not charged.",
+          "pis_cofins": "Sum of the PIS and COFINS rates on your bill (e.g. 0.85 + 3.92 = 4.77). They change slightly every month."
+        }
+      },
+      "icms": {
+        "title": "ICMS",
+        "description": "ICMS rate shown on your electricity bill.",
+        "data": {
+          "icms": "ICMS rate"
+        },
+        "data_description": {
+          "icms": "In %, as on the bill (e.g. 18)."
         }
       }
     },
     "error": {
-      "cannot_connect": "Could not reach the ANEEL API. It is sometimes slow; try again in a few minutes."
+      "cannot_connect": "Could not reach the ANEEL API. It is sometimes slow; try again in a few minutes.",
+      "distributors_unavailable": "Could not load the distributor list right now. You can continue with the flag only and choose the distributor later in Configure.",
+      "taxes_too_high": "ICMS plus PIS/COFINS must be less than 100%."
     },
     "abort": {
       "single_instance_allowed": "Already configured. Only one instance is allowed."
@@ -22,13 +48,51 @@
   "options": {
     "step": {
       "init": {
-        "title": "Query interval",
+        "title": "Configure",
+        "description": "Reads the current Brazilian tariff flag and, optionally, your distributor's tariff from ANEEL open data. Unofficial integration, not affiliated with ANEEL.",
         "data": {
-          "intervalo_horas": "Query interval"
+          "intervalo_horas": "Query interval",
+          "distribuidora": "Distributor"
         },
         "data_description": {
-          "intervalo_horas": "How often to query ANEEL, in hours (1 to 24)."
+          "intervalo_horas": "How often to query ANEEL, in hours (1 to 24). The flag changes once a month, so 12 h is enough.",
+          "distribuidora": "Choose your distributor to calculate the tariff (residential TE + TUSD). Choose \"Nenhuma\" for the flag only."
         }
+      },
+      "impostos": {
+        "title": "Taxes",
+        "description": "ANEEL does not publish the taxes on the bill. Enter the rates shown on your electricity bill; you can change them later in Configure.",
+        "data": {
+          "icms_modo": "ICMS",
+          "pis_cofins": "PIS/COFINS"
+        },
+        "data_description": {
+          "icms_modo": "Enter the ICMS rate from your bill, or choose \"No ICMS\" if it is not charged.",
+          "pis_cofins": "Sum of the PIS and COFINS rates on your bill (e.g. 0.85 + 3.92 = 4.77). They change slightly every month."
+        }
+      },
+      "icms": {
+        "title": "ICMS",
+        "description": "ICMS rate shown on your electricity bill.",
+        "data": {
+          "icms": "ICMS rate"
+        },
+        "data_description": {
+          "icms": "In %, as on the bill (e.g. 18)."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach the ANEEL API. It is sometimes slow; try again in a few minutes.",
+      "distributors_unavailable": "Could not load the distributor list right now. You can continue with the flag only and choose the distributor later in Configure.",
+      "taxes_too_high": "ICMS plus PIS/COFINS must be less than 100%."
+    }
+  },
+  "selector": {
+    "icms_modo": {
+      "options": {
+        "informar": "Enter rate",
+        "sem_icms": "No ICMS"
       }
     }
   },
@@ -48,6 +112,15 @@
       },
       "adicional": {
         "name": "Additional charge"
+      },
+      "tarifa_base": {
+        "name": "Base tariff"
+      },
+      "tarifa_com_bandeira": {
+        "name": "Tariff with flag"
+      },
+      "tarifa_final": {
+        "name": "Final tariff"
       }
     },
     "binary_sensor": {

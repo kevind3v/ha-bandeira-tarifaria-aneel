@@ -16,6 +16,15 @@
       },
       "adicional": {
         "default": "mdi:cash-plus"
+      },
+      "tarifa_base": {
+        "default": "mdi:transmission-tower"
+      },
+      "tarifa_com_bandeira": {
+        "default": "mdi:flag-plus"
+      },
+      "tarifa_final": {
+        "default": "mdi:cash-check"
       }
     },
     "button": {

@@ -23,4 +23,6 @@ async def async_get_config_entry_diagnostics(
         "last_error": coordinator.last_error,
         "current": data.current.as_dict() if data else None,
         "previous": data.previous.as_dict() if data and data.previous else None,
+        "tariff": data.tariff.as_dict() if data and data.tariff else None,
+        "tariff_error": coordinator.tariff_error,
     }

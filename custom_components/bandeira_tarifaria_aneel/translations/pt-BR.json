@@ -3,17 +3,43 @@
     "step": {
       "user": {
         "title": "Bandeira Tarifária ANEEL",
-        "description": "Consulta a bandeira tarifária vigente nos dados abertos da ANEEL. Integração não oficial, sem vínculo com a ANEEL.",
+        "description": "Consulta a bandeira tarifária vigente e, se quiser, a tarifa da sua distribuidora, nos dados abertos da ANEEL. Integração não oficial, sem vínculo com a ANEEL.",
         "data": {
-          "intervalo_horas": "Intervalo de consulta"
+          "intervalo_horas": "Intervalo de consulta",
+          "distribuidora": "Distribuidora"
         },
         "data_description": {
-          "intervalo_horas": "De quanto em quanto tempo consultar a ANEEL, em horas (1 a 24). A bandeira muda uma vez por mês, então 12 h é suficiente."
+          "intervalo_horas": "De quanto em quanto tempo consultar a ANEEL, em horas (1 a 24). A bandeira muda uma vez por mês, então 12 h é suficiente.",
+          "distribuidora": "Escolha a sua distribuidora para calcular a tarifa (TE + TUSD residencial). Escolha \"Nenhuma\" para ter só a bandeira."
+        }
+      },
+      "impostos": {
+        "title": "Impostos",
+        "description": "A ANEEL não publica os impostos da conta. Informe os valores que aparecem na sua conta de luz; dá para mudar depois em Configurar.",
+        "data": {
+          "icms_modo": "ICMS",
+          "pis_cofins": "PIS/COFINS"
+        },
+        "data_description": {
+          "icms_modo": "Informe a alíquota de ICMS da sua conta, ou escolha \"Sem ICMS\" se não houver cobrança.",
+          "pis_cofins": "Soma das alíquotas de PIS e COFINS da sua conta (ex.: 0,85 + 3,92 = 4,77). Mudam um pouco todo mês; atualize quando quiser mais precisão."
+        }
+      },
+      "icms": {
+        "title": "ICMS",
+        "description": "Alíquota de ICMS que aparece na sua conta de luz.",
+        "data": {
+          "icms": "Alíquota de ICMS"
+        },
+        "data_description": {
+          "icms": "Em %, como na conta (ex.: 18)."
         }
       }
     },
     "error": {
-      "cannot_connect": "Não foi possível acessar a API da ANEEL. Ela às vezes fica lenta; tente de novo em alguns minutos."
+      "cannot_connect": "Não foi possível acessar a API da ANEEL. Ela às vezes fica lenta; tente de novo em alguns minutos.",
+      "distributors_unavailable": "Não foi possível carregar a lista de distribuidoras agora. Dá para seguir só com a bandeira e escolher a distribuidora depois em Configurar.",
+      "taxes_too_high": "A soma de ICMS e PIS/COFINS precisa ser menor que 100%."
     },
     "abort": {
       "single_instance_allowed": "Já configurado. Só é permitida uma instância."
@@ -22,13 +48,51 @@
   "options": {
     "step": {
       "init": {
-        "title": "Intervalo de consulta",
+        "title": "Configurar",
+        "description": "Consulta a bandeira tarifária vigente e, se quiser, a tarifa da sua distribuidora, nos dados abertos da ANEEL. Integração não oficial, sem vínculo com a ANEEL.",
         "data": {
-          "intervalo_horas": "Intervalo de consulta"
+          "intervalo_horas": "Intervalo de consulta",
+          "distribuidora": "Distribuidora"
         },
         "data_description": {
-          "intervalo_horas": "De quanto em quanto tempo consultar a ANEEL, em horas (1 a 24)."
+          "intervalo_horas": "De quanto em quanto tempo consultar a ANEEL, em horas (1 a 24). A bandeira muda uma vez por mês, então 12 h é suficiente.",
+          "distribuidora": "Escolha a sua distribuidora para calcular a tarifa (TE + TUSD residencial). Escolha \"Nenhuma\" para ter só a bandeira."
         }
+      },
+      "impostos": {
+        "title": "Impostos",
+        "description": "A ANEEL não publica os impostos da conta. Informe os valores que aparecem na sua conta de luz; dá para mudar depois em Configurar.",
+        "data": {
+          "icms_modo": "ICMS",
+          "pis_cofins": "PIS/COFINS"
+        },
+        "data_description": {
+          "icms_modo": "Informe a alíquota de ICMS da sua conta, ou escolha \"Sem ICMS\" se não houver cobrança.",
+          "pis_cofins": "Soma das alíquotas de PIS e COFINS da sua conta (ex.: 0,85 + 3,92 = 4,77). Mudam um pouco todo mês; atualize quando quiser mais precisão."
+        }
+      },
+      "icms": {
+        "title": "ICMS",
+        "description": "Alíquota de ICMS que aparece na sua conta de luz.",
+        "data": {
+          "icms": "Alíquota de ICMS"
+        },
+        "data_description": {
+          "icms": "Em %, como na conta (ex.: 18)."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Não foi possível acessar a API da ANEEL. Ela às vezes fica lenta; tente de novo em alguns minutos.",
+      "distributors_unavailable": "Não foi possível carregar a lista de distribuidoras agora. Dá para seguir só com a bandeira e escolher a distribuidora depois em Configurar.",
+      "taxes_too_high": "A soma de ICMS e PIS/COFINS precisa ser menor que 100%."
+    }
+  },
+  "selector": {
+    "icms_modo": {
+      "options": {
+        "informar": "Informar alíquota",
+        "sem_icms": "Sem ICMS"
       }
     }
   },
@@ -48,6 +112,15 @@
       },
       "adicional": {
         "name": "Adicional"
+      },
+      "tarifa_base": {
+        "name": "Tarifa base"
+      },
+      "tarifa_com_bandeira": {
+        "name": "Tarifa com bandeira"
+      },
+      "tarifa_final": {
+        "name": "Tarifa final"
       }
     },
     "binary_sensor": {

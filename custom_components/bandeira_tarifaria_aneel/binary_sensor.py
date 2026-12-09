@@ -49,4 +49,5 @@ class FlagQueryStatus(FlagEntity, BinarySensorEntity):
         return {
             "ultima_consulta_ok": last.isoformat() if last else None,
             "ultimo_erro": self.coordinator.last_error,
+            "erro_tarifa": self.coordinator.tariff_error,
         }
