@@ -35,7 +35,6 @@
   "entity": {
     "sensor": {
       "bandeira": {
-        "name": "Bandeira tarifária",
         "state": {
           "verde": "Verde",
           "amarela": "Amarela",

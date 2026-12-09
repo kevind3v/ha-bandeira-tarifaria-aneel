@@ -35,7 +35,6 @@
   "entity": {
     "sensor": {
       "bandeira": {
-        "name": "Tariff flag",
         "state": {
           "verde": "Green",
           "amarela": "Yellow",
