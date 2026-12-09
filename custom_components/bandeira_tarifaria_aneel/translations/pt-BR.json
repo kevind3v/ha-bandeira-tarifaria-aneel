@@ -22,7 +22,7 @@
         },
         "data_description": {
           "icms_modo": "Informe a alíquota de ICMS da sua conta, ou escolha \"Sem ICMS\" se não houver cobrança.",
-          "pis_cofins": "Soma das alíquotas de PIS e COFINS da sua conta (ex.: 0,85 + 3,92 = 4,77). Mudam um pouco todo mês; atualize quando quiser mais precisão."
+          "pis_cofins": "Soma das alíquotas de PIS e COFINS da sua conta (ex.: PIS 0,89 + COFINS 4,12 = 5,01). Mudam um pouco todo mês; atualize quando quiser mais precisão."
         }
       },
       "icms": {
@@ -39,7 +39,7 @@
     "error": {
       "cannot_connect": "Não foi possível acessar a API da ANEEL. Ela às vezes fica lenta; tente de novo em alguns minutos.",
       "distributors_unavailable": "Não foi possível carregar a lista de distribuidoras agora. Dá para seguir só com a bandeira e escolher a distribuidora depois em Configurar.",
-      "taxes_too_high": "A soma de ICMS e PIS/COFINS precisa ser menor que 100%."
+      "taxes_too_high": "A alíquota precisa ser menor que 100%."
     },
     "abort": {
       "single_instance_allowed": "Já configurado. Só é permitida uma instância."
@@ -68,7 +68,7 @@
         },
         "data_description": {
           "icms_modo": "Informe a alíquota de ICMS da sua conta, ou escolha \"Sem ICMS\" se não houver cobrança.",
-          "pis_cofins": "Soma das alíquotas de PIS e COFINS da sua conta (ex.: 0,85 + 3,92 = 4,77). Mudam um pouco todo mês; atualize quando quiser mais precisão."
+          "pis_cofins": "Soma das alíquotas de PIS e COFINS da sua conta (ex.: PIS 0,89 + COFINS 4,12 = 5,01). Mudam um pouco todo mês; atualize quando quiser mais precisão."
         }
       },
       "icms": {
@@ -85,7 +85,7 @@
     "error": {
       "cannot_connect": "Não foi possível acessar a API da ANEEL. Ela às vezes fica lenta; tente de novo em alguns minutos.",
       "distributors_unavailable": "Não foi possível carregar a lista de distribuidoras agora. Dá para seguir só com a bandeira e escolher a distribuidora depois em Configurar.",
-      "taxes_too_high": "A soma de ICMS e PIS/COFINS precisa ser menor que 100%."
+      "taxes_too_high": "A alíquota precisa ser menor que 100%."
     }
   },
   "selector": {

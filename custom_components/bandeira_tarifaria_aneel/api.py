@@ -203,11 +203,15 @@ def parse_tariffs(payload: Any, today: date) -> TariffRecord:
 
 
 def final_price(base_with_flag: float, icms_pct: float, pis_cofins_pct: float) -> float:
-    """Price with taxes ("por dentro"): value / (1 - ICMS - PIS/COFINS)."""
-    taxes = (icms_pct + pis_cofins_pct) / 100
-    if not 0 <= taxes < 1:
-        raise ValueError("Soma de impostos inválida")
-    return round(base_with_flag / (1 - taxes), 5)
+    """Price with taxes, as on the bill.
+
+    ICMS is charged "por dentro" and PIS/COFINS is calculated on the value
+    without ICMS (STF, RE 574.706), so: value / ((1 - ICMS) * (1 - PIS/COFINS)).
+    """
+    icms, pis_cofins = icms_pct / 100, pis_cofins_pct / 100
+    if not (0 <= icms < 1 and 0 <= pis_cofins < 1):
+        raise ValueError("Alíquota de imposto inválida")
+    return round(base_with_flag / ((1 - icms) * (1 - pis_cofins)), 5)
 
 
 class AneelClient:

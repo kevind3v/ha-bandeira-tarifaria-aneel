@@ -34,12 +34,12 @@ Tudo pode ser alterado depois em **Configurar**, sem reinstalar.
 A ANEEL publica a tarifa **sem impostos** e não publica as alíquotas, então **você informa** os valores que aparecem na sua conta de luz:
 
 - **ICMS:** escolha **Informar alíquota** e digite o % da conta (ex.: 18), ou **Sem ICMS** se não houver cobrança.
-- **PIS/COFINS:** a soma das duas alíquotas da conta (ex.: 0,85 + 3,92 = 4,77). Elas mudam um pouco todo mês; atualize em **Configurar** quando quiser mais precisão.
+- **PIS/COFINS:** a soma das duas alíquotas da conta (ex.: PIS 0,89 + COFINS 4,12 = 5,01). Elas mudam um pouco todo mês; atualize em **Configurar** quando quiser mais precisão.
 
-Os impostos são calculados "por dentro", como na conta:
+Os impostos são calculados como na conta: o ICMS "por dentro" e o PIS/COFINS sobre o valor sem ICMS (decisão do STF, RE 574.706):
 
 ```
-tarifa final = (TE + TUSD + adicional da bandeira) ÷ (1 − ICMS − PIS/COFINS)
+tarifa final = (TE + TUSD + adicional da bandeira) ÷ ((1 − ICMS) × (1 − PIS/COFINS))
 ```
 
 > **Limitações:** alguns estados cobram ICMS menor para consumo baixo (faixas por kWh), e a conta tem itens que não entram no preço por kWh (iluminação pública, multas, créditos). A tarifa calculada é residencial B1 convencional, sem tarifa social nem tarifa branca. Com a reforma tributária, PIS/COFINS dão lugar à CBS (a partir de 2027) e o ICMS ao IBS (2029–2033); os campos continuam valendo, basta informar as novas alíquotas.
@@ -60,7 +60,7 @@ Com uma distribuidora configurada, também:
 |---|---|---|
 | Tarifa base | `0.80168 BRL/kWh` | TE + TUSD residencial vigente, sem impostos |
 | Tarifa com bandeira | `0.82053 BRL/kWh` | Tarifa base + adicional da bandeira, sem impostos |
-| Tarifa final | `1.05998 BRL/kWh` | Com ICMS e PIS/COFINS; use como **preço** no painel de Energia |
+| Tarifa final | `1.05342 BRL/kWh` | Com ICMS e PIS/COFINS; use como **preço** no painel de Energia |
 
 Atributos das tarifas: `te_kwh`, `tusd_kwh`, `inicio_vigencia`, `fim_vigencia`, `resolucao` e, na tarifa final, os impostos usados (`icms`, `icms_modo`, `pis_cofins`). Quando a distribuidora tem reajuste, a tarifa nova entra sozinha no início da vigência.
 

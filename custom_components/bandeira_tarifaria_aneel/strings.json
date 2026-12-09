@@ -22,7 +22,7 @@
         },
         "data_description": {
           "icms_modo": "Enter the ICMS rate from your bill, or choose \"No ICMS\" if it is not charged.",
-          "pis_cofins": "Sum of the PIS and COFINS rates on your bill (e.g. 0.85 + 3.92 = 4.77). They change slightly every month."
+          "pis_cofins": "Sum of the PIS and COFINS rates on your bill (e.g. PIS 0.89 + COFINS 4.12 = 5.01). They change slightly every month."
         }
       },
       "icms": {
@@ -39,7 +39,7 @@
     "error": {
       "cannot_connect": "Could not reach the ANEEL API. It is sometimes slow; try again in a few minutes.",
       "distributors_unavailable": "Could not load the distributor list right now. You can continue with the flag only and choose the distributor later in Configure.",
-      "taxes_too_high": "ICMS plus PIS/COFINS must be less than 100%."
+      "taxes_too_high": "The rate must be less than 100%."
     },
     "abort": {
       "single_instance_allowed": "Already configured. Only one instance is allowed."
@@ -68,7 +68,7 @@
         },
         "data_description": {
           "icms_modo": "Enter the ICMS rate from your bill, or choose \"No ICMS\" if it is not charged.",
-          "pis_cofins": "Sum of the PIS and COFINS rates on your bill (e.g. 0.85 + 3.92 = 4.77). They change slightly every month."
+          "pis_cofins": "Sum of the PIS and COFINS rates on your bill (e.g. PIS 0.89 + COFINS 4.12 = 5.01). They change slightly every month."
         }
       },
       "icms": {
@@ -85,7 +85,7 @@
     "error": {
       "cannot_connect": "Could not reach the ANEEL API. It is sometimes slow; try again in a few minutes.",
       "distributors_unavailable": "Could not load the distributor list right now. You can continue with the flag only and choose the distributor later in Configure.",
-      "taxes_too_high": "ICMS plus PIS/COFINS must be less than 100%."
+      "taxes_too_high": "The rate must be less than 100%."
     }
   },
   "selector": {

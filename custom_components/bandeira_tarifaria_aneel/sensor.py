@@ -108,7 +108,7 @@ def tariff_sensors(entry: FlagConfigEntry) -> tuple[FlagSensorDescription, ...]:
             "icms": icms,
             "icms_modo": icms_mode,
             "pis_cofins": pis_cofins,
-            "formula": "(TE + TUSD + adicional) ÷ (1 − ICMS − PIS/COFINS)",
+            "formula": "(TE + TUSD + adicional) ÷ ((1 − ICMS) × (1 − PIS/COFINS))",
         }
 
     common = {

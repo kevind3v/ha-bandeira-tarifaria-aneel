@@ -56,6 +56,11 @@ def _percent(maximum: float) -> NumberSelector:
     )
 
 
+def _required(key: str, current: Any) -> vol.Required:
+    """Required field, pre-filled only when there is a saved value."""
+    return vol.Required(key) if current is None else vol.Required(key, default=current)
+
+
 class _FlowSteps:
     """Steps shared by the config flow and the options flow."""
 
@@ -134,9 +139,7 @@ class _FlowSteps:
                         mode=SelectSelectorMode.LIST,
                     )
                 ),
-                vol.Required(
-                    CONF_PIS_COFINS, default=self._options.get(CONF_PIS_COFINS, vol.UNDEFINED)
-                ): _percent(30),
+                _required(CONF_PIS_COFINS, self._options.get(CONF_PIS_COFINS)): _percent(30),
             }
         )
         return self.async_show_form(step_id="impostos", data_schema=schema)  # type: ignore[attr-defined]
@@ -148,7 +151,7 @@ class _FlowSteps:
         errors: dict[str, str] = {}
         if user_input is not None:
             icms = float(user_input[CONF_ICMS])
-            if icms + float(self._options.get(CONF_PIS_COFINS, 0)) >= 100:
+            if icms >= 100:
                 errors["base"] = "taxes_too_high"
             else:
                 self._options[CONF_ICMS] = icms
@@ -156,9 +159,7 @@ class _FlowSteps:
 
         schema = vol.Schema(
             {
-                vol.Required(
-                    CONF_ICMS, default=self._options.get(CONF_ICMS, vol.UNDEFINED)
-                ): _percent(50)
+                _required(CONF_ICMS, self._options.get(CONF_ICMS)): _percent(50)
             }
         )
         return self.async_show_form(step_id="icms", data_schema=schema, errors=errors)  # type: ignore[attr-defined]
