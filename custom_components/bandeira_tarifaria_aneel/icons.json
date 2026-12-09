@@ -1,0 +1,27 @@
+{
+  "entity": {
+    "sensor": {
+      "bandeira": {
+        "default": "mdi:flag",
+        "state": {
+          "verde": "mdi:flag-outline",
+          "amarela": "mdi:flag",
+          "vermelha_p1": "mdi:flag-plus",
+          "vermelha_p2": "mdi:flag-plus",
+          "escassez_hidrica": "mdi:water-alert"
+        }
+      },
+      "competencia": {
+        "default": "mdi:calendar-month"
+      },
+      "adicional": {
+        "default": "mdi:cash-plus"
+      }
+    },
+    "button": {
+      "atualizar": {
+        "default": "mdi:refresh"
+      }
+    }
+  }
+}

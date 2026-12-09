@@ -1,0 +1,13 @@
+{
+  "domain": "bandeira_tarifaria_aneel",
+  "name": "Bandeira Tarifária ANEEL",
+  "codeowners": ["@kevind3v"],
+  "config_flow": true,
+  "documentation": "https://github.com/kevind3v/ha-bandeira-tarifaria-aneel",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/kevind3v/ha-bandeira-tarifaria-aneel/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

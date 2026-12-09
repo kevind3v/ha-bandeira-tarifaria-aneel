@@ -1,0 +1,65 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Bandeira Tarifária ANEEL",
+        "description": "Reads the current Brazilian electricity tariff flag from ANEEL open data. Unofficial integration, not affiliated with ANEEL.",
+        "data": {
+          "intervalo_horas": "Query interval"
+        },
+        "data_description": {
+          "intervalo_horas": "How often to query ANEEL, in hours (1 to 24). The flag changes once a month, so 12 h is enough."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach the ANEEL API. It is sometimes slow; try again in a few minutes."
+    },
+    "abort": {
+      "single_instance_allowed": "Already configured. Only one instance is allowed."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Query interval",
+        "data": {
+          "intervalo_horas": "Query interval"
+        },
+        "data_description": {
+          "intervalo_horas": "How often to query ANEEL, in hours (1 to 24)."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "bandeira": {
+        "name": "Tariff flag",
+        "state": {
+          "verde": "Green",
+          "amarela": "Yellow",
+          "vermelha_p1": "Red level 1",
+          "vermelha_p2": "Red level 2",
+          "escassez_hidrica": "Water scarcity"
+        }
+      },
+      "competencia": {
+        "name": "Reference month"
+      },
+      "adicional": {
+        "name": "Additional charge"
+      }
+    },
+    "binary_sensor": {
+      "consulta": {
+        "name": "ANEEL query"
+      }
+    },
+    "button": {
+      "atualizar": {
+        "name": "Refresh now"
+      }
+    }
+  }
+}

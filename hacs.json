@@ -1,0 +1,6 @@
+{
+  "name": "Bandeira Tarifária ANEEL",
+  "country": ["BR"],
+  "homeassistant": "2025.1.0",
+  "render_readme": true
+}

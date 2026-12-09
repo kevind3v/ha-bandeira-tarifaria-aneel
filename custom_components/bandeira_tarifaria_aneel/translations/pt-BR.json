@@ -1,0 +1,65 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Bandeira Tarifária ANEEL",
+        "description": "Consulta a bandeira tarifária vigente nos dados abertos da ANEEL. Integração não oficial, sem vínculo com a ANEEL.",
+        "data": {
+          "intervalo_horas": "Intervalo de consulta"
+        },
+        "data_description": {
+          "intervalo_horas": "De quanto em quanto tempo consultar a ANEEL, em horas (1 a 24). A bandeira muda uma vez por mês, então 12 h é suficiente."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Não foi possível acessar a API da ANEEL. Ela às vezes fica lenta; tente de novo em alguns minutos."
+    },
+    "abort": {
+      "single_instance_allowed": "Já configurado. Só é permitida uma instância."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Intervalo de consulta",
+        "data": {
+          "intervalo_horas": "Intervalo de consulta"
+        },
+        "data_description": {
+          "intervalo_horas": "De quanto em quanto tempo consultar a ANEEL, em horas (1 a 24)."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "bandeira": {
+        "name": "Bandeira tarifária",
+        "state": {
+          "verde": "Verde",
+          "amarela": "Amarela",
+          "vermelha_p1": "Vermelha P1",
+          "vermelha_p2": "Vermelha P2",
+          "escassez_hidrica": "Escassez hídrica"
+        }
+      },
+      "competencia": {
+        "name": "Competência"
+      },
+      "adicional": {
+        "name": "Adicional"
+      }
+    },
+    "binary_sensor": {
+      "consulta": {
+        "name": "Consulta ANEEL"
+      }
+    },
+    "button": {
+      "atualizar": {
+        "name": "Atualizar agora"
+      }
+    }
+  }
+}
